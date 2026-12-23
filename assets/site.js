@@ -1,4 +1,4 @@
-// Taiyou Glass · website prototype. Nothing on this site sends data anywhere.
+// Jinan Dior Glass · website prototype. Nothing on this site sends data anywhere.
 (function () {
   'use strict';
   // Set by the release build only. Empty in the prototype: the form shows a draft instead of opening mail.
@@ -99,6 +99,81 @@
     });
   }
 
+  // ---- Motion: scroll reveals, count-up numbers, header, scroll-filled statement, hero light ----
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  function countUp(el) {
+    var target = el.querySelector('.tbc') || el, text = target.textContent, m = /^(\d+)(.*)$/.exec(text.trim());
+    if (!m) return;
+    var end = +m[1], t0 = performance.now(), dur = 1300;
+    (function tick(now) {
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      target.textContent = Math.round(end * e) + m[2];
+      if (p < 1) requestAnimationFrame(tick); else target.textContent = text;
+    })(t0);
+  }
+  // Line drawings sketch themselves in as their tile appears.
+  function draw(tile) {
+    var delay = (parseInt(tile.style.getPropertyValue('--i'), 10) || 0) * 75 + 150;
+    each(tile.querySelectorAll('.art svg path'), function (p) {
+      var len = p.getTotalLength ? p.getTotalLength() : 0; if (!len) return;
+      p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+      p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1) ' + delay + 'ms';
+      p.style.strokeDashoffset = 0;
+      setTimeout(function () { p.removeAttribute('style'); }, delay + 1700);
+    });
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el); el.classList.add('in');
+        var n = el.querySelector('[data-count]'); if (n) countUp(n);
+        if (el.classList.contains('tile')) draw(el);
+        // Drop the marker once the entrance has played so hover effects are not delayed.
+        setTimeout(function () { el.removeAttribute('data-r'); }, 2600);
+      });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+    each(document.querySelectorAll('main section > .wrap > h2, .split h2, .grid > *, .facts > *, .steps > *, .list li, .tl li, tr, .ph, .tags span, details, .form, aside, .chips, .after, .end .wrap'), function (el) {
+      if (el.closest('.hero')) return;
+      el.style.setProperty('--i', Math.min(Array.prototype.indexOf.call(el.parentNode.children, el), 8));
+      el.setAttribute('data-r', el.classList.contains('ph') ? 'wipe' : '');
+      io.observe(el);
+    });
+  }
+  var heroArt = document.querySelector('.hero-art');
+  var top = document.querySelector('.top'), fills = document.querySelectorAll('.statement .fill'), lastY = 0, ticking = false;
+  var bar = document.createElement('i'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+  if (top) top.appendChild(bar);
+  function onScroll() {
+    ticking = false;
+    var y = window.pageYOffset, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    if (top && !reduce) top.classList.toggle('away', y > lastY && y > 260 && !(nav && nav.classList.contains('open')));
+    lastY = y;
+    if (heroArt && !reduce) {
+      var hr = heroArt.getBoundingClientRect();
+      heroArt.style.setProperty('--z', Math.max(0, Math.min(1, (vh - hr.top) / (vh * 0.62))).toFixed(3));
+      heroArt.style.setProperty('--sy', Math.max(0, vh * 0.75 - hr.top).toFixed(0));
+    }
+    each(fills, function (f) {
+      var r = f.getBoundingClientRect(), p = (vh * 0.88 - r.top) / (vh * 0.5 + r.height);
+      f.style.setProperty('--p', (reduce ? 100 : Math.max(0, Math.min(1, p)) * 100) + '%');
+    });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (heroArt && !reduce && window.matchMedia('(hover: hover)').matches) {
+    heroArt.addEventListener('pointermove', function (e) {
+      var r = heroArt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, yy = (e.clientY - r.top) / r.height;
+      heroArt.style.setProperty('--mx', x * 100 + '%'); heroArt.style.setProperty('--my', yy * 100 + '%');
+      heroArt.style.setProperty('--px', (x - 0.5) * -14 + 'px'); heroArt.style.setProperty('--py', (yy - 0.5) * -10 + 'px');
+    });
+    heroArt.addEventListener('pointerleave', function () { heroArt.style.removeProperty('--px'); heroArt.style.removeProperty('--py'); });
+  }
+
   // Product filter by glass type.
   var chips = document.querySelectorAll('.chips button'), cats = document.querySelectorAll('#cats > *');
   Array.prototype.forEach.call(chips, function (b) {
@@ -129,7 +204,7 @@
       ['Target in-warehouse date', val('date')], ['Testing or compliance needs', val('compliance')],
       ['Details', val('message')]
     ].filter(function (r) { return r[1]; });
-    return 'Request for quotation · Taiyou Glass\n\n' + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + '\n';
+    return 'Request for quotation · Jinan Dior Glass Product Co., Ltd.\n\n' + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + '\n';
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();

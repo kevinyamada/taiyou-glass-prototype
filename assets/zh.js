@@ -1,11 +1,11 @@
-// Taiyou Glass · Chinese text for the language switch.
+// 济南台有玻璃 (Jinan Dior Glass) · Chinese text for the language switch.
 // Each key is a hash of the English text (see hash() in site.js). English stays the source.
 // Text with no entry here stays in English. Run taiyouMissing() in the browser console to list gaps.
 // Working translation for factory review, not approved copy.
 window.TAIYOU_ZH = {
-'7imwxs': '台有玻璃｜中国济南玻璃器皿制造商 · OEM 与 ODM',
+'1y2kher': '台有玻璃｜中国济南玻璃器皿制造商 · OEM 与 ODM',
 '1j68pto': '<strong>原型。</strong>审阅用草稿，并非正式官网。',
-'15s470a': '台有玻璃',
+'pifv5p': '台有玻璃',
 'yjy48q': '菜单',
 'yjy0qy': '主导航',
 '18xqno9': '产品',
@@ -15,7 +15,7 @@ window.TAIYOU_ZH = {
 '3jxpds': '关于我们',
 '1t978rh': '获取报价',
 'q5hlhr': '源头工厂制造的日用玻璃器皿。',
-'q3c7ww': '钠钙玻璃和高硼硅玻璃。OEM 与 ODM。中国济南，始于 <span class="tbc">1970</span> 年。',
+'1s87h3y': '钠钙玻璃和高硼硅玻璃。OEM 与 ODM。中国济南，始于 1984 年。',
 '40xq89': '年历史',
 '1k0egga': '名员工',
 '1jq18b8': '种玻璃材质',
@@ -49,8 +49,9 @@ window.TAIYOU_ZH = {
 '1v5169k': '营业执照与出口资质',
 '1pis2kw': '告诉我们您想做什么。',
 '17cqvqi': '原型 v0.2 · 2026 年 12 月 23 日',
-'t2k7zu': '关于台有玻璃｜公司历史',
-'157rw6p': '自 <span class="tbc">1970</span> 年起在济南制造玻璃。',
+'1iypd4t': '关于台有玻璃｜公司历史',
+'tluuov': '自 1984 年起在济南制造玻璃。',
+'1i7sxqc': '公司成立',
 '1s5wwi1': '设计、熔制、成型、装饰和包装，都在同一厂区完成。',
 'e2pc8r': '照片占位<small>工厂外景或航拍图</small>',
 '1smxdhx': '济南玻璃生产起步',
@@ -64,7 +65,7 @@ window.TAIYOU_ZH = {
 '1rdbv9f': '工厂地址',
 '9s8264': '最近港口',
 'phizig': '青岛',
-'5k7k9p': '产品类别｜台有玻璃',
+'ahtl28': '产品类别｜台有玻璃',
 '1g5qeba': '现有款式、加上您的装饰，或按您的图纸定制。',
 'ntoksg': '按玻璃材质筛选',
 '376c3i': '全部',
@@ -95,7 +96,7 @@ window.TAIYOU_ZH = {
 '19danve': '装箱数和外箱',
 '767sb1': '每箱 12 件 · 外箱尺寸和毛重',
 '1xrcgfk': '产品目录 PDF 待补充',
-'bvix9w': '生产能力｜台有玻璃',
+'68z8jb': '生产能力｜台有玻璃',
 '1la0ord': '从配料到装箱，同一厂区完成。',
 'nutqnw': '座窑炉',
 '36tjrd': '000 吨',
@@ -126,7 +127,7 @@ window.TAIYOU_ZH = {
 '1fpygos': '现有模具，素面',
 'abqt2r': '现有模具，带装饰',
 '1u71hff': '新开模具',
-'1ljuiwa': 'OEM 与 ODM 玻璃器皿服务｜台有玻璃',
+'8f9hd9': 'OEM 与 ODM 玻璃器皿服务｜台有玻璃',
 'ykf01p': '按您的设计生产，或以我们的设计为起点。',
 'vowypq': '现有模具，您的品牌',
 '1vrnygd': '使用您的包装和标签，无模具费用。',
@@ -153,7 +154,7 @@ window.TAIYOU_ZH = {
 '1temuv6': '彩盒',
 'xm5ry1': '礼盒与套装',
 'lzc41t': '电商包装',
-'g8l1kt': '质量控制与认证｜台有玻璃',
+'1msz0lc': '质量控制与认证｜台有玻璃',
 '1n9bztq': '每道工序都检验，按您的市场要求提供文件。',
 'ygstc': '检验点',
 '1le0ahn': '来料',
@@ -176,7 +177,7 @@ window.TAIYOU_ZH = {
 '8xoalq': '加州 65 号提案',
 'mwx29l': '原产国标识',
 'qs2gcw': '零售商检测和验厂',
-'68afsw': '联系我们与获取报价｜台有玻璃',
+'1i0cpz7': '联系我们与获取报价｜台有玻璃',
 '1rg6mpn': '发来尺寸、数量和目的地。',
 '7ysc45': '您的姓名',
 'xt5tl': '公司邮箱',
@@ -209,5 +210,7 @@ window.TAIYOU_ZH = {
 '15q0o4d': '买方或其指定的进口商。',
 'vhgzzo': '您的邮件客户端应会打开并带上这份询价。如果没有打开，请复制下方文字并发送至',
 'hm5177': '原型：未发送任何内容。销售邮箱接通后，买家会通过邮件发送这份询价。',
-'1bskqxl': '已复制'
+'1bskqxl': '已复制',
+'mvdr6s': '熔制、成型、装饰、包装，都在济南的同一厂区完成。',
+'1tuc817': '原型 v0.3 · 2026 年 12 月 23 日'
 };
