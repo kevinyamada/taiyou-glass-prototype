@@ -4,78 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Request a quotation from Taiyou Glass. Share your product, quantity and destination.">
+<meta name="description" content="Request a quotation from Taiyou Glass. Send a size, a quantity and a destination.">
 <title>Contact &amp; Request a Quote | Taiyou Glass</title>
 <link rel="stylesheet" href="assets/site.css">
+<script>try{var q=location.search;if(/[?&]lang=zh/.test(q)||(!/[?&]lang=en/.test(q)&&localStorage.getItem('taiyou-lang')==='zh'))document.documentElement.className='zh-pending'}catch(e){}</script>
 </head>
 <body>
-<div class="proto"><div class="wrap"><span><strong>Website prototype.</strong> Placeholder text and illustrations. Not published. Facts, photos and documents are pending factory confirmation.</span><span class="tools"><button type="button" id="review-toggle" aria-pressed="false">Highlight items to confirm</button><a href="review-zh.html">工厂审阅说明（中文）</a></span></div></div>
+<div class="proto"><div class="wrap"><span><strong>Prototype.</strong> Draft for review. Not an official website.</span><span class="tools"><button type="button" id="review-toggle" aria-pressed="false" data-noi18n>Highlight items to confirm</button><a href="review-zh.html">工厂审阅说明</a></span></div></div>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0f3a3f"/><path d="M13 10h14l-2.2 19.5a2 2 0 0 1-2 1.5h-5.6a2 2 0 0 1-2-1.5z" fill="none" stroke="#a9d8d2" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.3 20h11.4" stroke="#f3c98b" stroke-width="1.8"/></svg><span><b>Taiyou Glass</b><small>Jinan · China</small></span></a>
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0f3a3f"/><path d="M13 10h14l-2.2 19.5a2 2 0 0 1-2 1.5h-5.6a2 2 0 0 1-2-1.5z" fill="none" stroke="#a9d8d2" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.3 20h11.4" stroke="#f3c98b" stroke-width="1.8"/></svg><b>Taiyou Glass</b></a>
+<div class="lang" role="group" aria-label="Language / 语言" data-noi18n><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a><a href="manufacturing.html">Manufacturing</a><a href="oem-odm.html">OEM &amp; ODM</a><a href="quality.html">Quality</a><a class="btn sm" href="contact.html" aria-current="page">Request a quote</a></nav>
+<nav class="nav" id="nav" aria-label="Main"><a href="products.html">Products</a><a href="manufacturing.html">Manufacturing</a><a href="oem-odm.html">OEM &amp; ODM</a><a href="quality.html">Quality</a><a href="about.html">About</a><a class="btn sm" href="contact.html" aria-current="page">Request a quote</a></nav>
 </div></header>
 <main>
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Contact us</span><h1>Request a quote.</h1><p class="lede">Tell us what you want made. A complete brief usually gets a first reply with the nearest existing design and next steps.</p></div></section>
-<section><div class="wrap split top-align" style="grid-template-columns:1.35fr .65fr">
-<div>
-<form class="rfq" id="rfq" novalidate>
-<label>Company <i>*</i><input name="company" required autocomplete="organization"></label>
-<label>Your name <i>*</i><input name="name" required autocomplete="name"></label>
-<label>Business email <i>*</i><input name="email" type="email" required autocomplete="email"></label>
-<label>Business type<select name="type"><option value="">Select</option><option>Importer or wholesaler</option><option>Retailer</option><option>Foodservice distributor</option><option>Brand or private label</option><option>E-commerce seller</option><option>Promotional products or decorator</option><option>Other</option></select></label>
+<section class="page-hero"><div class="wrap"><h1>Request a quote</h1><p class="lede">Send a size, a quantity and a destination.</p></div></section>
+<section><div class="wrap split top">
+<form id="rfq" class="form" novalidate>
+<label>Company<input name="company" required autocomplete="organization"></label>
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Business email<input name="email" type="email" required autocomplete="email"></label>
 <label>Product category<select name="category"><option value="">Select</option><option>Borosilicate food storage</option><option>Bakeware &amp; glass cookware</option><option>Storage jars &amp; canisters</option><option>Drinkware</option><option>Dispensers, pitchers &amp; decanters</option><option>Mixing &amp; prep bowls</option><option>Home décor &amp; candle glass</option><option>Coloured &amp; decorated glass</option><option>Other</option></select></label>
-<label>Ship-to city, state or port<input name="destination" placeholder="e.g. Los Angeles, CA"></label>
-<fieldset class="full"><legend>Project type</legend><div class="checks">
-<label><input type="checkbox" name="service" value="Existing design">Existing design</label>
-<label><input type="checkbox" name="service" value="Custom decoration or colour">Custom decoration or colour</label>
-<label><input type="checkbox" name="service" value="Private-label packaging">Private-label packaging</label>
-<label><input type="checkbox" name="service" value="New mold">New mold</label>
-</div></fieldset>
-<label>Capacity or size<input name="size" placeholder="e.g. 35 oz rectangular with locking lid"></label>
 <label>Estimated first order<input name="quantity" placeholder="e.g. 5,000 sets or one 40 ft container"></label>
-<label>Target in-warehouse date<input name="date" placeholder="e.g. August 2027"></label>
-<label>Testing or compliance needs<input name="compliance" placeholder="e.g. Prop 65, retailer protocol"></label>
-<label class="full">Project details<textarea name="message" placeholder="Intended use, reference items, packaging, anything else we should know"></textarea></label>
-<div class="full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">Prepare request</button><button class="btn ghost" type="button" id="copy" hidden style="color:var(--deep)!important">Copy request</button></div>
-<p class="full small muted" id="rfq-status" role="status" style="margin:0">Your request is prepared on your own device. Nothing is stored on this website.</p>
-<div class="full" id="draft" aria-live="polite"></div>
+<label>Ship-to city, state or port<input name="destination" placeholder="e.g. Los Angeles, CA"></label>
+<label class="full">Project details<textarea name="message" rows="4"></textarea></label>
+<div class="full row"><button class="btn" type="submit">Prepare request</button><button class="btn ghost" type="button" id="copy" hidden>Copy request</button></div>
+<p class="full muted small" id="rfq-status" role="status">Your request is prepared on your own device. Nothing is stored on this website.</p>
+<pre class="full" id="draft" aria-live="polite"></pre>
 </form>
-</div>
 <aside>
-<span class="eyebrow">North American sales</span>
-<h3><span class="tbc">Representative name</span></h3>
-<p class="muted"><span class="tbc">Independent sales representative for Taiyou Glass, based in Canada.</span> English-language briefs, samples and follow-up during US business hours.</p>
-<p><strong>Email</strong><br><span class="tbc">Sales email to be added</span></p>
-<span class="eyebrow" style="margin-top:28px">Factory</span>
-<h3><span class="tbc">Taiyou Glass Co., Ltd.</span></h3>
-<p class="muted">济南台有玻璃制品有限公司<br><span class="tbc">Chunbo Road, Suncun, Jinan High-tech Zone</span><br>Jinan, Shandong Province, China</p>
-<p class="note">Quotations, samples and orders are issued by the factory. <span class="tbc">Prices are quoted in US dollars on the agreed delivery terms.</span></p>
+<h3>North American sales</h3><p><span class="tbc">Representative name</span></p><p><span class="tbc">Sales email to be added</span></p>
+<h3>Factory</h3><p>济南台有玻璃制品有限公司</p><p><span class="tbc">Chunbo Road, Suncun, Jinan High-tech Zone</span></p><p><span class="tbc">Jinan, Shandong Province, China</span></p>
 </aside>
 </div></section>
-
-<section class="alt"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Before you ask</span><h2>Common questions.</h2></div></div>
-<div class="grid g2">
-<article class="card"><h3>What is the minimum order?</h3><p><span class="tbc">Minimums depend on the item and whether it uses an existing mold, custom decoration or new tooling. We state the minimum with every quotation.</span></p></article>
-<article class="card"><h3>Can I get samples?</h3><p><span class="tbc">Samples of existing designs are available. Sample and courier costs are confirmed before dispatch.</span></p></article>
-<article class="card"><h3>Do you hold stock in the United States?</h3><p>No. Products are made to order in Jinan and shipped from China on the agreed terms.</p></article>
-<article class="card"><h3>How long does production take?</h3><p><span class="tbc">Lead time depends on the route and season, and is confirmed in the quotation.</span></p></article>
-<article class="card"><h3>Can you match an item I already buy?</h3><p>Send the specification or a reference sample. We check existing molds first and advise if new tooling is needed.</p></article>
-<article class="card"><h3>Who is the importer of record?</h3><p><span class="tbc">The buyer or its nominated importer. We supply the documents needed for customs entry.</span></p></article>
-</div></div></section>
+<section><div class="wrap narrow"><h2>Common questions</h2>
+<details><summary>What is the minimum order?</summary><p>It depends on the item and route. Every quotation states it.</p></details>
+<details><summary>Can I get samples?</summary><p><span class="tbc">Yes, for existing designs. Costs are confirmed before dispatch.</span></p></details>
+<details><summary>Do you hold stock in the United States?</summary><p>No. Products are made to order in Jinan and shipped from China.</p></details>
+<details><summary>How long does production take?</summary><p>Lead time is confirmed in the quotation.</p></details>
+<details><summary>Who is the importer of record?</summary><p>The buyer or its nominated importer.</p></details>
+</div></section>
 </main>
 <footer><div class="wrap">
-<div class="cols">
-<div><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0f3a3f"/><path d="M13 10h14l-2.2 19.5a2 2 0 0 1-2 1.5h-5.6a2 2 0 0 1-2-1.5z" fill="none" stroke="#a9d8d2" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.3 20h11.4" stroke="#f3c98b" stroke-width="1.8"/></svg><span><b>Taiyou Glass</b><small>Jinan · China</small></span></a>
-<p style="margin-top:18px;max-width:34ch">Everyday glassware in soda-lime and borosilicate glass for importers, wholesalers and private-label brands.</p>
-<p class="small"><span class="tbc">Taiyou Glass Co., Ltd.</span><br>济南台有玻璃制品有限公司</p></div>
-<div><h4>Company</h4><a href="about.html">About &amp; history</a><a href="manufacturing.html">Manufacturing</a><a href="quality.html">Quality &amp; certifications</a></div>
-<div><h4>Work with us</h4><a href="products.html">Product categories</a><a href="oem-odm.html">OEM &amp; ODM services</a><a href="contact.html">Request a quote</a></div>
-<div><h4>Contact</h4><p><span class="tbc">Jinan, Shandong Province, China</span></p><p>North American sales<br><span class="tbc">Sales email to be added</span></p></div>
-</div>
-<div class="fine"><span>© 2026 <span class="tbc">Taiyou Glass Co., Ltd.</span> All rights reserved.</span><span>Prototype v0.1 · December 23, 2026 · Not for publication</span></div>
+<span>© 2026 <span class="tbc">Taiyou Glass Co., Ltd.</span></span>
+<span>济南台有玻璃制品有限公司</span>
+<span>Prototype v0.2 · December 23, 2026</span>
 </div></footer>
+
+<script src="assets/zh.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
