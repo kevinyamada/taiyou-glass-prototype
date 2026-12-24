@@ -57,6 +57,8 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] h3{letter-spacing
 .btn.off{cursor:default;color:var(--muted)}
 .btn.off:hover{border-color:var(--line)}
 .fab{display:none;position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 10px 28px rgba(15,58,63,.28)}
+/* The closing panel has its own button, so the floating one steps aside there. */
+.at-end .fab{opacity:0;visibility:hidden;pointer-events:none}
 .link{font-size:.9rem;text-underline-offset:4px;color:var(--teal)}
 
 /* Sections */
@@ -207,7 +209,7 @@ tr:first-child th,tr:first-child td{border-top:1px solid var(--line)}
 .picks:empty{display:none}
 .pick{font:500 .9rem var(--sans);border:1px solid var(--deep);background:var(--deep);color:#fff;border-radius:999px;padding:8px 12px 8px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .pick::after{content:"×";opacity:.7;font-size:1.05rem;line-height:1}
-.drawer{position:fixed;inset:0 0 0 auto;margin:0;padding:0;border:0;width:min(540px,100vw);max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink);overflow-y:auto;box-shadow:-30px 0 80px rgba(8,30,33,.25)}
+.drawer{position:fixed;inset:0 0 0 auto;margin:0;padding:0;border:0;width:min(540px,100vw);max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:-30px 0 80px rgba(8,30,33,.25)}
 .drawer::backdrop{background:rgba(8,30,33,.45);backdrop-filter:blur(2px)}
 .drawer-in{padding:clamp(20px,4vw,36px)}
 .drawer-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
@@ -244,6 +246,7 @@ footer .wrap{display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-betw
 
 /* Review mode: marks what the factory still has to confirm or supply */
 body.review .tbc{background:#ffe3bd;box-shadow:0 0 0 2px #ffe3bd;border-radius:3px;color:#4a2c08}
+body.review .tags .tbc{border-radius:999px;box-shadow:none;border-color:#f0c58a}
 body.review .ph,body.review .cert,body.review .tile .art,body.review .hero-art{outline:2px dashed var(--amber);outline-offset:3px}
 
 /* Motion. Everything below is switched off for visitors who ask for reduced motion. */
@@ -260,12 +263,13 @@ body.review .ph,body.review .cert,body.review .tile .art,body.review .hero-art{o
 @keyframes up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .hero-art .it{animation:up 1s cubic-bezier(.2,.8,.2,1) backwards,bob 6s ease-in-out infinite}
-.hero-art .it:nth-of-type(1){animation-delay:.55s,2.2s}
-.hero-art .it:nth-of-type(2){animation-delay:.67s,3.1s}
-.hero-art .it:nth-of-type(3){animation-delay:.79s,2.6s}
-.hero-art .it:nth-of-type(4){animation-delay:.91s,3.6s}
-.hero-art .it:nth-of-type(5){animation-delay:1.03s,2.9s}
-.hero-art .it:nth-of-type(6){animation-delay:1.15s,3.3s}
+/* The shadow group is the first <g>, so the six pieces are the 2nd to 7th. */
+.hero-art .it:nth-of-type(2){animation-delay:.55s,2.2s}
+.hero-art .it:nth-of-type(3){animation-delay:.67s,3.1s}
+.hero-art .it:nth-of-type(4){animation-delay:.79s,2.6s}
+.hero-art .it:nth-of-type(5){animation-delay:.91s,3.6s}
+.hero-art .it:nth-of-type(6){animation-delay:1.03s,2.9s}
+.hero-art .it:nth-of-type(7){animation-delay:1.15s,3.3s}
 .hero-art .shade{animation:fade 1.4s 1.3s backwards}
 [data-r]{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),background-size 1s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--i,0)*75ms)}
 [data-r].in{opacity:1;transform:none}
@@ -300,6 +304,7 @@ tr[data-r]{transform:none}
 .box,.cert,.mat{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .box:hover,.cert:hover,.mat:hover{transform:translateY(-4px);border-color:var(--ink)}
 .btn{transition:background .25s,border-color .25s,transform .2s}
+.fab{transition:background .25s,border-color .25s,transform .2s,opacity .3s,visibility .3s}
 .btn:active{transform:scale(.97)}
 .top.away{transform:translateY(-100%)}
 @keyframes slide{from{transform:translateX(100%)}to{transform:none}}
@@ -347,6 +352,9 @@ tr[data-r]{transform:none}
   .g2{grid-template-columns:1fr}
   .withfig{grid-template-columns:1fr}
   .hero-fig{display:none}
+  /* Phones show three pieces whole (jar, tumbler, container) in place of a cropped row of six. */
+  .hero-art svg{width:230.8%;max-width:none;height:auto;margin-left:-52.3%}
+  .hero-art .x{display:none}
   .ph{aspect-ratio:4/3;border-radius:22px}
   .ph::before{border-radius:22px}
   th{width:40%}

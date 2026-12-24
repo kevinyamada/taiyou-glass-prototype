@@ -72,7 +72,7 @@
     document.body.classList.toggle('review', on);
     if (toggle) {
       toggle.setAttribute('aria-pressed', String(on));
-      var n = document.querySelectorAll('.tbc, .ph, .cert').length;
+      var n = [].filter.call(document.querySelectorAll('.tbc, .ph, .cert'), function (el) { return !el.querySelector('.tbc'); }).length;
       toggle.textContent = on
         ? (lang === 'zh' ? '隐藏待确认内容（本页 ' + n + ' 项）' : 'Hide items to confirm (' + n + ' on this page)')
         : (lang === 'zh' ? '标出待确认内容' : 'Highlight items to confirm');
@@ -138,12 +138,16 @@
       });
     }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
     each(document.querySelectorAll('main section > .wrap > h2, .split h2, .grid > *, .facts > *, .steps > *, .list li, .tl li, tr, .ph, .tags span, details, .form, aside, .chips, .after, .end .wrap'), function (el) {
-      if (el.closest('.hero')) return;
+      if (el.closest('.hero') || el.closest('dialog')) return;
       el.style.setProperty('--i', Math.min(Array.prototype.indexOf.call(el.parentNode.children, el), 8));
       el.setAttribute('data-r', el.classList.contains('ph') ? 'wipe' : '');
       io.observe(el);
     });
   }
+  var endBtn = document.querySelector('.end .btn');
+  if (endBtn && 'IntersectionObserver' in window) new IntersectionObserver(function (entries) {
+    document.body.classList.toggle('at-end', entries[0].isIntersecting);
+  }).observe(endBtn);
   // The big process list lights up the line nearest the middle of the screen.
   var big = document.querySelector('.big'), bigItems = big ? big.children : [];
   if (big && !reduce) big.classList.add('live');
@@ -162,7 +166,7 @@
     if (heroArt && !reduce) {
       var hr = heroArt.getBoundingClientRect();
       heroArt.style.setProperty('--z', Math.max(0, Math.min(1, (vh - hr.top) / (vh * 0.62))).toFixed(3));
-      heroArt.style.setProperty('--sy', Math.max(0, vh * 0.75 - hr.top).toFixed(0));
+      heroArt.style.setProperty('--sy', Math.min(y, 520).toFixed(0));
     }
     if (big && !reduce) {
       var best = 0, gap = 1e9;
@@ -246,7 +250,11 @@
   }
   function openQuote() {
     if (!dlg || !dlg.showModal) return false;
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) {
+      dlg.showModal();
+      var first = form && form.elements.email;
+      if (first && window.matchMedia('(hover: hover) and (pointer: fine)').matches) first.focus();
+    }
     return true;
   }
   document.addEventListener('click', function (e) {
