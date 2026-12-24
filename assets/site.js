@@ -207,6 +207,8 @@
   var picksEl = document.getElementById('picks'), addSel = document.getElementById('add-cat');
   var list = [];
   try { var saved = JSON.parse(store('taiyou-quote') || '[]'); if (Array.isArray(saved)) list = saved.filter(function (x) { return typeof x === 'string'; }).slice(0, 20); } catch (e) {}
+  // Forget saved names that are no longer offered.
+  if (addSel) list = list.filter(function (v) { return [].some.call(addSel.options, function (o) { return o.value === v; }); });
   function label(v) { var t = v; if (addSel) each(addSel.options, function (o) { if (o.value === v) t = o.textContent; }); return t; }
   function renderQuote() {
     store('taiyou-quote', JSON.stringify(list));
@@ -270,7 +272,7 @@
   function build() {
     var rows = [
       ['Request', val('service')], ['Products', list.join('; ')],
-      ['Estimated first order', val('quantity')], ['Ship-to', val('destination')],
+      ['Quantity', val('quantity')], ['Destination', val('destination')],
       ['Company', val('company')], ['Email', val('email')], ['Details', val('message')]
     ].filter(function (r) { return r[1]; });
     return 'Request for quotation · Jinan Dior Glass Product Co., Ltd.\n\n' + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + '\n';
@@ -297,10 +299,10 @@
     out.textContent = text;
     copy.hidden = false;
     if (INBOX) {
-      status.textContent = L('Your email app should open with this request. If it does not, copy the text below and send it to') + ' ' + INBOX + '.';
+      status.textContent = L('If your email app does not open, copy this and send it to') + ' ' + INBOX + '.';
       location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent('RFQ · ' + (list[0] || 'Glassware') + ' · ' + val('company')) + '&body=' + encodeURIComponent(text);
     } else {
-      status.textContent = L('Prototype: nothing was sent. This is the request a buyer would email once the sales inbox is connected.');
+      status.textContent = L('Prototype. Nothing was sent.');
     }
     out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
