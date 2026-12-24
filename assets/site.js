@@ -114,9 +114,10 @@
     })(t0);
   }
   // Line drawings sketch themselves in as their tile appears.
-  function draw(tile) {
-    var delay = (parseInt(tile.style.getPropertyValue('--i'), 10) || 0) * 75 + 150;
-    each(tile.querySelectorAll('.art svg path'), function (p) {
+  function draw(tile, sel, base) {
+    var delay = base || (parseInt(tile.style.getPropertyValue('--i'), 10) || 0) * 75 + 150;
+    each(tile.querySelectorAll(sel || '.art svg path'), function (p) {
+      if (p.classList.contains('still')) return;
       var len = p.getTotalLength ? p.getTotalLength() : 0; if (!len) return;
       p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
       p.getBoundingClientRect();
@@ -146,6 +147,8 @@
   // The big process list lights up the line nearest the middle of the screen.
   var big = document.querySelector('.big'), bigItems = big ? big.children : [];
   if (big && !reduce) big.classList.add('live');
+  var heroFig = document.querySelector('.hero-fig');
+  if (heroFig && !reduce) draw(heroFig, 'svg path, svg circle', 350);
   var heroArt = document.querySelector('.hero-art');
   var top = document.querySelector('.top'), fills = document.querySelectorAll('.statement .fill'), lastY = 0, ticking = false;
   var bar = document.createElement('i'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
