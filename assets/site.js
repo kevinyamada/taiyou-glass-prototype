@@ -88,6 +88,7 @@
       var next = b.getAttribute('data-lang');
       store('taiyou-lang', next); setLang(next);
       setReview(document.body.classList.contains('review'));
+      renderQuote();
     });
   });
 
@@ -195,37 +196,106 @@
     });
   });
 
-  // Request-a-quote form: builds a plain-text brief on the visitor's own device.
-  var form = document.getElementById('rfq');
+  // ---- Quote list and request form ------------------------------------------
+  // A visitor adds products with the round button on a product, or clicks a product to open the
+  // request form with it chosen. The list is kept on the visitor's own device. On every page but
+  // Contact the form opens in a slide-over panel, so nobody has to leave the page they are on.
+  var form = document.getElementById('rfq'), dlg = document.getElementById('quote');
+  var picksEl = document.getElementById('picks'), addSel = document.getElementById('add-cat');
+  var list = [];
+  try { var saved = JSON.parse(store('taiyou-quote') || '[]'); if (Array.isArray(saved)) list = saved.filter(function (x) { return typeof x === 'string'; }).slice(0, 20); } catch (e) {}
+  function label(v) { var t = v; if (addSel) each(addSel.options, function (o) { if (o.value === v) t = o.textContent; }); return t; }
+  function renderQuote() {
+    store('taiyou-quote', JSON.stringify(list));
+    document.body.classList.toggle('has-items', list.length > 0);
+    each(document.querySelectorAll('.qn'), function (n) { n.textContent = list.length || ''; });
+    each(document.querySelectorAll('[data-add]'), function (b) {
+      var on = list.indexOf(b.getAttribute('data-add')) >= 0;
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', L(on ? 'Remove from quote' : 'Add to quote'));
+      b.title = L(on ? 'Remove from quote' : 'Add to quote');
+    });
+    if (picksEl) {
+      picksEl.textContent = '';
+      list.forEach(function (v) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pick'; b.textContent = label(v);
+        b.setAttribute('aria-label', L('Remove') + ' ' + label(v));
+        b.addEventListener('click', function () { setItem(v, false); });
+        picksEl.appendChild(b);
+      });
+    }
+    if (addSel) each(addSel.options, function (o) { o.disabled = !!o.value && list.indexOf(o.value) >= 0; });
+  }
+  function setItem(v, on) {
+    var i = list.indexOf(v);
+    if (on === undefined) on = i < 0;
+    if (on && i < 0) list.push(v);
+    if (!on && i >= 0) list.splice(i, 1);
+    renderQuote();
+  }
+  function bump() {
+    each(document.querySelectorAll('.fab, .nav .btn'), function (b) {
+      b.classList.remove('bump'); b.getBoundingClientRect(); b.classList.add('bump');
+    });
+  }
+  function openQuote() {
+    if (!dlg || !dlg.showModal) return false;
+    if (!dlg.open) dlg.showModal();
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var add = e.target.closest('[data-add]');
+    if (add) { setItem(add.getAttribute('data-add')); bump(); return; }
+    if (dlg && (e.target === dlg || e.target.closest('[data-close]'))) { dlg.close(); return; }
+    var link = e.target.closest('a[href^="contact.html"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var m = /[?&]category=([^&#]*)/.exec(link.getAttribute('href'));
+    if (m) setItem(decodeURIComponent(m[1]), true);
+    if (openQuote()) { e.preventDefault(); if (nav) nav.classList.remove('open'); }
+  });
+  if (addSel) addSel.addEventListener('change', function () { if (addSel.value) setItem(addSel.value, true); addSel.value = ''; });
+  var pre = new URLSearchParams(location.search).get('category');
+  if (pre && addSel) each(addSel.options, function (o) { if (o.value === pre) setItem(pre, true); });
+  renderQuote();
+
   if (!form) return;
   var out = document.getElementById('draft'), copy = document.getElementById('copy'), status = document.getElementById('rfq-status');
-  var pre = new URLSearchParams(location.search).get('category');
-  if (pre && form.elements.category) {
-    Array.prototype.forEach.call(form.elements.category.options, function (o) { if (o.value === pre) form.elements.category.value = pre; });
-  }
   function val(n) { var el = form.elements[n]; return el && el.value ? String(el.value).trim() : ''; }
   // The request text stays in English because the sales contact reads English.
   function build() {
-    var services = Array.prototype.filter.call(form.querySelectorAll('input[name=service]:checked'), Boolean).map(function (c) { return c.value; });
     var rows = [
-      ['Company', val('company')], ['Contact', val('name')], ['Email', val('email')],
-      ['Business type', val('type')], ['Ship-to', val('destination')],
-      ['Product category', val('category')], ['Project type', services.join(', ')],
-      ['Capacity / size', val('size')], ['Estimated first order', val('quantity')],
-      ['Target in-warehouse date', val('date')], ['Testing or compliance needs', val('compliance')],
-      ['Details', val('message')]
+      ['Request', val('service')], ['Products', list.join('; ')],
+      ['Estimated first order', val('quantity')], ['Ship-to', val('destination')],
+      ['Company', val('company')], ['Email', val('email')], ['Details', val('message')]
     ].filter(function (r) { return r[1]; });
     return 'Request for quotation · Jinan Dior Glass Product Co., Ltd.\n\n' + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + '\n';
   }
+  // Each required field is checked when the visitor leaves it, and the message clears as they fix it.
+  var needed = form.querySelectorAll('[data-err]');
+  function check(el, show) {
+    var ok = el.validity.valid, msg = el.parentNode.querySelector('.err');
+    if (ok || show) el.setAttribute('aria-invalid', String(!ok));
+    if (!ok && show && !msg) { msg = document.createElement('small'); msg.className = 'err'; el.parentNode.appendChild(msg); }
+    if (msg) { if (ok) msg.remove(); else msg.textContent = L(el.getAttribute('data-err')); }
+    return ok;
+  }
+  each(needed, function (el) {
+    el.addEventListener('blur', function () { if (el.value) check(el, true); });
+    el.addEventListener('input', function () { check(el, false); });
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    var bad = null;
+    each(needed, function (el) { if (!check(el, true) && !bad) bad = el; });
+    if (bad) { bad.focus(); return; }
     var text = build();
     out.textContent = text;
     copy.hidden = false;
     if (INBOX) {
       status.textContent = L('Your email app should open with this request. If it does not, copy the text below and send it to') + ' ' + INBOX + '.';
-      location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent('RFQ · ' + (val('category') || 'Glassware') + ' · ' + val('company')) + '&body=' + encodeURIComponent(text);
+      location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent('RFQ · ' + (list[0] || 'Glassware') + ' · ' + val('company')) + '&body=' + encodeURIComponent(text);
     } else {
       status.textContent = L('Prototype: nothing was sent. This is the request a buyer would email once the sales inbox is connected.');
     }
