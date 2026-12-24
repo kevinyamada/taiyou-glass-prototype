@@ -340,7 +340,9 @@ tr[data-r]{transform:none}
   .ph .scene{width:94%;max-height:92%}
   .facts{grid-template-columns:repeat(2,1fr)}
   .split{grid-template-columns:1fr}
-  .hero-art svg{height:clamp(200px,44vw,340px)}
+  /* Tablets show four pieces whole (jar, tumbler, container, bowl) in place of a cropped row of six. */
+  .hero-art svg{width:167.6%;max-width:none;height:auto;margin-left:-38%}
+  .hero-art .x{display:none}
   .fab{display:inline-flex}
   footer{padding-bottom:88px}
 }
@@ -352,9 +354,9 @@ tr[data-r]{transform:none}
   .g2{grid-template-columns:1fr}
   .withfig{grid-template-columns:1fr}
   .hero-fig{display:none}
-  /* Phones show three pieces whole (jar, tumbler, container) in place of a cropped row of six. */
-  .hero-art svg{width:230.8%;max-width:none;height:auto;margin-left:-52.3%}
-  .hero-art .x{display:none}
+  /* Phones show three: jar, tumbler, container. */
+  .hero-art svg{width:230.8%;margin-left:-52.3%}
+  .hero-art .x2{display:none}
   .ph{aspect-ratio:4/3;border-radius:22px}
   .ph::before{border-radius:22px}
   th{width:40%}
