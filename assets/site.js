@@ -142,6 +142,9 @@
       io.observe(el);
     });
   }
+  // The big process list lights up the line nearest the middle of the screen.
+  var big = document.querySelector('.big'), bigItems = big ? big.children : [];
+  if (big && !reduce) big.classList.add('live');
   var heroArt = document.querySelector('.hero-art');
   var top = document.querySelector('.top'), fills = document.querySelectorAll('.statement .fill'), lastY = 0, ticking = false;
   var bar = document.createElement('i'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
@@ -156,6 +159,14 @@
       var hr = heroArt.getBoundingClientRect();
       heroArt.style.setProperty('--z', Math.max(0, Math.min(1, (vh - hr.top) / (vh * 0.62))).toFixed(3));
       heroArt.style.setProperty('--sy', Math.max(0, vh * 0.75 - hr.top).toFixed(0));
+    }
+    if (big && !reduce) {
+      var best = 0, gap = 1e9;
+      each(bigItems, function (li, i) {
+        var r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh * 0.5);
+        if (d < gap) { gap = d; best = i; }
+      });
+      each(bigItems, function (li, i) { li.classList.toggle('on', i === best); });
     }
     each(fills, function (f) {
       var r = f.getBoundingClientRect(), p = (vh * 0.88 - r.top) / (vh * 0.5 + r.height);
